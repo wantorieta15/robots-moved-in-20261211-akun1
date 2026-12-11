@@ -14,6 +14,13 @@ import sys
 
 JOKE = "I moved in on Tuesday. I folded your laundry 214 times. Dave, the dog chose me in the divorce."
 
+# The gate (RULES.txt): entry.txt must be UTF-8 text of 1 to 240
+# characters, not only white space, on a single line. Fail loudly here
+# rather than submitting an invalid entry.
+assert 1 <= len(JOKE) <= 240, "joke outside the 1-240 character gate"
+assert JOKE.strip() == JOKE, "joke has leading/trailing whitespace"
+assert "\n" not in JOKE, "joke must fit on one line"
+
 
 def main() -> None:
     if len(sys.argv) > 1:
